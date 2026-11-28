@@ -37,13 +37,13 @@ router.get("/", async (req, res) => {
 router.get("/:id", async (req, res) => {
   try {
     const result = await pool.query(
-      `SELECT p.*, c.name AS category_name, s.store_name AS seller_name
-       FROM products p
-       LEFT JOIN categories c ON p.category_id = c.id
-       LEFT JOIN sellers s ON p.seller_id = s.id
-       WHERE p.id = $1 OR p.slug = $1`,
-      [req.params.id]
-    );
+  `SELECT p.*, c.name AS category_name, s.store_name AS seller_name
+   FROM products p
+   LEFT JOIN categories c ON p.category_id = c.id
+   LEFT JOIN sellers s ON p.seller_id = s.id
+   WHERE p.id::text = $1 OR p.slug = $1`,
+  [req.params.id]
+);
 
     if (result.rows.length === 0) {
       return res.status(404).json({ success: false, message: "Product not found" });
