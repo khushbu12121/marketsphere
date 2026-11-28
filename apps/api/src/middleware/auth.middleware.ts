@@ -1,8 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 
-const JWT_SECRET = process.env.JWT_SECRET || "development-secret-change-me";
-
 export interface AuthRequest extends Request {
   user?: {
     userId: string;
@@ -16,29 +14,72 @@ export function authenticateToken(
   next: NextFunction
 ) {
   const authHeader = req.headers.authorization;
-  const token = authHeader?.split(" ")[1];
+  const token = authHeader?.startsWith("Bearer ")
+    ? authHeader.substring(7)
+    : undefined;
 
   if (!token) {
     return res.status(401).json({
       success: false,
-      message: "Authentication token required",
+      message: "Access token required",
     });
   }
 
   try {
-    const decoded = jwt.verify(token, JWT_SECRET) as {
+    const secret = process.env.JWT_SECRET;
+
+    if (!secret) {
+      return res.status(500).json({
+        success: false,
+        message: "JWT_SECRET is missing",
+      });
+    }
+
+    const decoded = jwt.verify(token, secret) as {
       userId: string;
       role: string;
     };
 
-    req.user = decoded;
+    req.user = {
+      userId: decoded.userId,
+      role: decoded.role,
+    };
+
     next();
   } catch {
-    return res.status(403).json({
+    return res.status(401).json({
       success: false,
       message: "Invalid or expired token",
     });
   }
+}
+
+export function authorizeSelf(
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction
+) {
+  const requestedUserId = req.params.userId;
+  const authenticatedUserId = req.user?.userId;
+
+  if (!authenticatedUserId) {
+    return res.status(401).json({
+      success: false,
+      message: "Authentication required",
+    });
+  }
+
+  if (
+    requestedUserId &&
+    requestedUserId !== authenticatedUserId
+  ) {
+    return res.status(403).json({
+      success: false,
+      message: "You are not authorized to access this resource",
+    });
+  }
+
+  next();
 }
 
 export function authorizeRoles(...roles: string[]) {
@@ -46,7 +87,7 @@ export function authorizeRoles(...roles: string[]) {
     if (!req.user || !roles.includes(req.user.role)) {
       return res.status(403).json({
         success: false,
-        message: "Access denied",
+        message: "Insufficient permissions",
       });
     }
 
