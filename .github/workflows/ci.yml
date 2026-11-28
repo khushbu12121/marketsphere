@@ -2,9 +2,11 @@ name: MarketSphere CI
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   pull_request:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   backend:
@@ -24,6 +26,10 @@ jobs:
       - name: Install backend dependencies
         working-directory: apps/api
         run: npm ci
+
+      - name: Run backend tests
+        working-directory: apps/api
+        run: npm test
 
       - name: Build backend
         working-directory: apps/api
@@ -47,11 +53,15 @@ jobs:
         working-directory: apps/web
         run: npm ci
 
+      - name: Run frontend lint
+        working-directory: apps/web
+        run: npm run lint
+
       - name: Build frontend
         working-directory: apps/web
         run: npm run build
-  
-    python-service:
+
+  python-service:
     runs-on: ubuntu-latest
 
     steps:
