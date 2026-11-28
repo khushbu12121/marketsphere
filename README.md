@@ -1,4 +1,3 @@
-
 # MarketSphere
 
 A full-stack multi-vendor marketplace application built with Next.js, React, TypeScript, Express, PostgreSQL, and FastAPI.
@@ -11,14 +10,16 @@ MarketSphere provides a platform for customers to discover products, manage shop
 
 ### Customer
 - Browse and discover products
-- User authentication
+- User registration and authentication
 - Shopping cart management
 - Order management
+- Product details and search
 
 ### Seller
 - Seller dashboard
 - Product management
 - Seller account management
+- Store management
 
 ### Administrator
 - Admin dashboard
@@ -35,6 +36,7 @@ MarketSphere provides a platform for customers to discover products, manage shop
 - Product recommendation service
 - Authentication and authorization
 - Role-based access control
+- API documentation using Swagger/OpenAPI
 
 ---
 
@@ -47,7 +49,7 @@ MarketSphere provides a platform for customers to discover products, manage shop
 | Backend API | Node.js, Express, TypeScript |
 | Database | PostgreSQL |
 | Python Services | Python, FastAPI |
-| Testing | Node.js Test Runner, Pytest |
+| Testing | Node.js Test Runner, Pytest, Postman |
 | API Documentation | OpenAPI / Swagger |
 | CI/CD | GitHub Actions |
 | Version Control | Git, GitHub |
@@ -87,6 +89,7 @@ flowchart TD
     PythonService --> Pricing
     PythonService --> Recommendation
 ```
+
 ## Architecture Documentation
 
 - [System Architecture](docs/architecture/system-architecture.md)
@@ -202,6 +205,7 @@ MarketSphere/
 │           └── test_api.py
 │
 ├── docs/
+│   └── architecture/
 │
 ├── infrastructure/
 │
@@ -377,6 +381,62 @@ http://localhost:8000/docs
 
 ---
 
+# API Documentation
+
+MarketSphere provides API documentation using Swagger/OpenAPI.
+
+## Express API Documentation
+
+Swagger UI:
+
+```text
+http://localhost:5000/api-docs
+```
+
+OpenAPI specification:
+
+```text
+http://localhost:5000/api-docs.json
+```
+
+## Python Service API Documentation
+
+Interactive documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+OpenAPI schema:
+
+```text
+http://localhost:8000/openapi.json
+```
+
+---
+
+# API Testing
+
+REST API endpoints were tested using Postman.
+
+Testing covered:
+
+- API health check
+- User registration
+- User login and authentication
+- Product listing
+- Product retrieval by ID or slug
+- Shopping cart endpoints
+- Authentication-protected endpoints
+- Authorization and role-based access
+- API response validation
+- HTTP status code verification
+- Error handling
+
+Postman was used to validate API functionality, responses, and authentication behavior during development.
+
+---
+
 # Testing
 
 ## Backend API Tests
@@ -442,7 +502,7 @@ The CI pipeline is triggered by:
 - Pushes to the `main` branch
 - Pull requests targeting the `main` branch
 
-### Pipeline Jobs
+## Pipeline Jobs
 
 - Backend dependency installation and build
 - Frontend dependency installation and build
@@ -454,25 +514,15 @@ Workflow configuration:
 .github/workflows/ci.yml
 ```
 
+The GitHub Actions workflow has been successfully executed for the main branch.
+
+All CI jobs completed successfully:
+
+- Backend
+- Frontend
+- Python Service
+
 GitHub Actions helps identify build failures and test issues before changes are merged.
-
----
-
-# API Documentation
-
-The Python service provides interactive API documentation through FastAPI.
-
-Local documentation:
-
-```text
-http://localhost:8000/docs
-```
-
-OpenAPI schema:
-
-```text
-http://localhost:8000/openapi.json
-```
 
 ---
 
@@ -484,14 +534,31 @@ http://localhost:8000/openapi.json
 - Role-based access control
 - Protected administrative routes
 - Protected seller routes
+- Authorization checks for protected endpoints
 
 ---
 
 # Development Status
 
-MarketSphere is currently under active development.
+MarketSphere is an actively developed full-stack marketplace project.
 
-Some features, external integrations, and deployment configurations may require additional testing before production use.
+Implemented functionality includes:
+
+- Customer-facing product browsing
+- Authentication
+- Shopping cart APIs
+- Seller functionality
+- Administrative management
+- Backend REST APIs
+- PostgreSQL database integration
+- Python-based services
+- Swagger API documentation
+- Postman API testing
+- GitHub Actions CI validation
+
+The project has been tested locally, and the GitHub Actions CI pipeline validates the backend, frontend, and Python service.
+
+Deployment and additional production-level testing remain future improvements.
 
 ---
 
@@ -504,6 +571,7 @@ Some features, external integrations, and deployment configurations may require 
 - Additional security hardening
 - Performance optimization
 - Improved automated test coverage
+- Production database and infrastructure configuration
 
 ---
 
