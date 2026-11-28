@@ -1,6 +1,41 @@
+# Node.js
 node_modules/
+
+# Environment variables
 .env
 .env.*
 !.env.example
+
+# Build outputs
 dist/
 .next/
+build/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Python virtual environments
+venv/
+.venv/
+
+# Pytest
+.pytest_cache/
+
+# Coverage
+.coverage
+coverage.xml
+htmlcov/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
